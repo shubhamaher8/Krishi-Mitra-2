@@ -45,33 +45,34 @@ Example format:
 
 Keep the response easy to read, suitable for immediate farming decisions. Format everything in Markdown. Ensure prices are exact numbers for accurate chart generation.`
 
-    const mistralResponse = await fetch('https://api.mistral.ai/v1/chat/completions', {
+    const cohereResponse = await fetch('https://api.cohere.com/v2/chat', {
       method: 'POST',
       headers: {
-        'Authorization': `Bearer ${process.env.MISTRAL_API_KEY}`,
+        'Authorization': `Bearer ${process.env.COHERE_API_KEY}`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        model: "mistral-medium-3-5",
+        model: "command-a-plus-05-2026",
         messages: [
           { role: "user", content: prompt }
         ],
+        thinking: { type: "disabled" },
         max_tokens: 7200,
-        temperature: 0.3,
+        temperature: 0.6,
       })
     })
 
-    if (!mistralResponse.ok) {
-      const errorData = await mistralResponse.text()
-      console.error('Mistral API error:', errorData)
+    if (!cohereResponse.ok) {
+      const errorData = await cohereResponse.text()
+      console.error('Cohere API error:', errorData)
       return NextResponse.json(
         { success: false, error: "Failed to get price predictions" },
         { status: 500 }
       )
     }
 
-    const data = await mistralResponse.json()
-    const pricePredictions = data.choices?.[0]?.message?.content || "No predictions available"
+    const data = await cohereResponse.json()
+    const pricePredictions = data.message?.content?.[0]?.text || "No predictions available"
 
     return NextResponse.json({
       success: true,

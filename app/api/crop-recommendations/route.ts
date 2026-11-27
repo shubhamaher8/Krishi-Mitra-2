@@ -13,7 +13,7 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Prepare prompt for Mistral AI
+    // Prepare prompt for Cohere
     const prompt = `You are KrishiMitra 2.0, an expert agricultural scientist.  
 Based on the following soil and weather conditions, recommend the top 3 crops for Indian farmers with yield probability analysis.  
 **Important:** Suggest only crops that are **commonly grown in India**.
@@ -75,33 +75,34 @@ Example Output:
 • ✅ Maize: 68% (Moderate Match)
 `
 
-    const mistralResponse = await fetch('https://api.mistral.ai/v1/chat/completions', {
+    const cohereResponse = await fetch('https://api.cohere.com/v2/chat', {
       method: 'POST',
       headers: {
-        'Authorization': `Bearer ${process.env.MISTRAL_API_KEY}`,
+        'Authorization': `Bearer ${process.env.COHERE_API_KEY}`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        model: "mistral-medium-3-5",
+        model: "command-a-plus-05-2026",
         messages: [
           { role: "user", content: prompt }
         ],
+        thinking: { type: "disabled" },
         max_tokens: 8000,
-        temperature: 0.7,
+        temperature: 0.6,
       })
     })
 
-    if (!mistralResponse.ok) {
-      const errorData = await mistralResponse.text()
-      console.error('Mistral API error:', errorData)
+    if (!cohereResponse.ok) {
+      const errorData = await cohereResponse.text()
+      console.error('Cohere API error:', errorData)
       return NextResponse.json(
         { success: false, error: "Failed to get AI recommendations" },
         { status: 500 }
       )
     }
 
-    const data = await mistralResponse.json()
-    const aiRecommendations = data.choices?.[0]?.message?.content || "No recommendations available"
+    const data = await cohereResponse.json()
+    const aiRecommendations = data.message?.content?.[0]?.text || "No recommendations available"
 
     return NextResponse.json({
       success: true,
