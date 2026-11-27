@@ -87,7 +87,7 @@ Example Output:
           { role: "user", content: prompt }
         ],
         thinking: { type: "disabled" },
-        max_tokens: 8000,
+        max_tokens: 4096,
         temperature: 0.6,
       })
     })

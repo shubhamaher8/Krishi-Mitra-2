@@ -57,7 +57,7 @@ Keep the response easy to read, suitable for immediate farming decisions. Format
           { role: "user", content: prompt }
         ],
         thinking: { type: "disabled" },
-        max_tokens: 7200,
+        max_tokens: 4096,
         temperature: 0.6,
       })
     })
