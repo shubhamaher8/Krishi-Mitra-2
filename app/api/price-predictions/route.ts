@@ -52,7 +52,7 @@ Keep the response easy to read, suitable for immediate farming decisions. Format
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        model: "command-a-plus-05-2026",
+        model: "c4ai-aya-vision-32b",
         messages: [
           { role: "user", content: prompt }
         ],
